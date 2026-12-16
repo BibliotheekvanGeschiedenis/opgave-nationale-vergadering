@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kies je rol · Nationale Vergadering 1792</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1c12;--gold:#9c7a2c;--paper:#f6efdf;--card:#fffdf7;--links:#9b1c1c;--gironde:#b5561a;--midden:#8a6d1f;--rechts:#1d3768;--tribune:#6b2b5e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"EB Garamond",Georgia,serif;font-size:17px;line-height:1.4}
+.band{height:6px;display:flex}.band i{flex:1}.band i:nth-child(1){background:#1d3768}.band i:nth-child(2){background:#fff}.band i:nth-child(3){background:#9b1c1c}
+header{text-align:center;padding:22px 16px 10px}
+.motto{font-family:"IM Fell English SC",serif;letter-spacing:.2em;color:var(--gold);font-size:14px}
+h1{font-family:"IM Fell English",serif;font-weight:normal;font-size:clamp(30px,5vw,46px);margin:6px 0 4px}
+.sub{font-family:"IM Fell English",serif;font-style:italic;color:var(--links);font-size:19px}
+.intro{max-width:760px;margin:14px auto 0;font-size:16.5px}
+main{display:grid;grid-template-columns:1fr 320px;gap:20px;max-width:1280px;margin:0 auto;padding:12px 16px 40px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.filters .lbl{font-family:"IM Fell English SC",serif;color:var(--gold);margin-right:4px}
+.chip{border:1px solid var(--gold);background:var(--card);border-radius:20px;padding:4px 12px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid #d9c9a3;border-top:6px solid var(--k);padding:12px 12px 10px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:6px;transition:transform .1s,box-shadow .1s}
+.card:hover,.card:focus{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.12);outline:none}
+.card .nm{font-family:"IM Fell English",serif;font-size:20px;line-height:1.1}
+.card .kl{font-family:"IM Fell English SC",serif;color:var(--k);font-size:14px}
+.card .kort{font-size:15px}
+.card.gekozen{outline:3px solid var(--k);outline-offset:-3px}
+.card .badge{align-self:flex-start;background:var(--k);color:#fff;border-radius:10px;padding:0 8px;font-size:13px}
+.meter{display:flex;gap:3px;align-items:center}
+.meter span{width:16px;height:9px;border:1px solid var(--ink);border-radius:2px}
+.meter span.on{background:var(--ink)}
+.meter em{font-style:normal;font-size:13px;margin-left:6px;color:#6b5a48}
+.ster{color:var(--gold);font-size:14px}
+aside{position:sticky;top:10px;align-self:start;background:var(--card);border:2px double var(--ink);padding:14px}
+aside h2,.modal h2{font-family:"IM Fell English SC",serif;font-weight:normal;font-size:20px;margin:0 0 8px}
+.slot{display:flex;align-items:center;gap:8px;border:1px dashed var(--gold);padding:7px 8px;margin-bottom:6px;min-height:44px}
+.slot .n{font-family:"IM Fell English",serif;font-size:22px;color:var(--gold);width:22px}
+.slot .w{flex:1;font-size:16px}
+.slot .w.leeg{color:#a08f73;font-style:italic}
+.slot button{border:none;background:none;cursor:pointer;font-size:16px;color:var(--ink);padding:2px 4px}
+label{display:block;font-family:"IM Fell English SC",serif;margin-top:10px}
+input{width:100%;padding:7px 9px;font:inherit;border:1px solid var(--gold);background:#fff}
+.send{width:100%;margin-top:14px;padding:11px;font-family:"IM Fell English SC",serif;font-size:19px;background:var(--links);color:#fff;border:none;cursor:pointer;letter-spacing:.05em}
+.send:disabled{background:#b8a99a;cursor:not-allowed}
+.hint{font-size:14px;color:#6b5a48;margin-top:8px}
+.melding{font-size:14.5px;color:var(--links);margin-top:8px;min-height:1em}
+.ok{background:#eef5e9;border:1px solid #6f8f5a;padding:8px;font-size:15px;margin-top:10px;display:none}
+.overlay{position:fixed;inset:0;background:rgba(30,20,10,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px;z-index:10}
+.overlay.open{display:flex}
+.modal{background:var(--card);max-width:640px;width:100%;border-top:10px solid var(--k);padding:20px 24px 22px;position:relative}
+.modal .x{position:absolute;top:8px;right:12px;border:none;background:none;font-size:28px;cursor:pointer;color:var(--ink)}
+.modal .nm{font-family:"IM Fell English",serif;font-size:32px;line-height:1.05;margin-right:30px}
+.modal .kl{font-family:"IM Fell English SC",serif;color:var(--k);font-size:16px;margin:4px 0 10px}
+.modal h3{font-family:"IM Fell English SC",serif;font-weight:normal;color:var(--k);font-size:17px;margin:14px 0 4px}
+.modal ul{margin:0;padding-left:20px}
+.praat{display:flex;align-items:center;gap:10px}
+.praat .meter span{width:28px;height:14px}
+.knoppen{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.knoppen button{flex:1;min-width:120px;padding:9px;font-family:"IM Fell English SC",serif;font-size:16px;border:1px solid var(--k);background:#fff;color:var(--k);cursor:pointer}
+.knoppen button.hoofd{background:var(--k);color:#fff}
+.knoppen button:disabled{opacity:.4;cursor:not-allowed}
+.legenda{font-size:14px;color:#6b5a48;margin:4px 0 12px}
+#grootte{background:var(--card);border:2px double var(--ink);padding:12px 14px;margin-bottom:14px}
+#grootte .lbl{font-family:"IM Fell English SC",serif;font-size:18px;margin-right:6px}
+#grootte .chip{font-size:17px;padding:5px 14px}
+.kop{font-family:"IM Fell English SC",serif;font-size:20px;margin:22px 0 4px;border-top:1px solid var(--gold);padding-top:12px}
+.kopuitleg{font-size:15px;color:#6b5a48;margin:0 0 10px}
+.wacht{background:var(--card);border:1px dashed var(--gold);padding:18px;text-align:center;font-size:17px}
+footer{text-align:center;font-size:13px;color:#6b5a48;padding-bottom:20px}
+</style>
+</head>
+<body>
+<div class="band"><i></i><i></i><i></i></div>
+<header>
+ <div class="motto">La Nation · la Loi · le Roi</div>
+ <h1>Kies je rol</h1>
+ <div class="sub">De Nationale Vergadering · Parijs, 1792</div>
+ <p class="intro">Bekijk de rollen en lees vooral <b>hoeveel je moet praten</b> en <b>wat er van je verwacht wordt</b>. Kies daarna drie rollen die bij je passen: een eerste, tweede en derde keus. De docent maakt de verdeling; het kan dus zijn dat je je wensrol niet krijgt. Iedereen mag elke rol spelen, jongen of meisje.</p>
+</header>
+<main>
+<section>
+ <div id="grootte"><span class="lbl">Hoeveel leerlingen zitten er in jouw klas?</span> <span id="gknop"></span></div>
+ <div id="inhoud">
+ <div class="filters" id="fKleur"><span class="lbl">Kant:</span></div>
+ <div class="filters" id="fPraat"><span class="lbl">Praten:</span></div>
+ <div class="legenda">Praatmeter: ▮▯▯▯▯ = je praat weinig &nbsp;·&nbsp; ▮▮▮▮▮ = je staat steeds vooraan. &nbsp;★ = rustige rol, ★★★ = grote, zware rol.</div>
+ <div class="grid" id="grid"></div>
+ </div>
+ <div class="wacht" id="wacht">Kies eerst hierboven hoeveel leerlingen er in jouw klas zitten. Dan zie je welke rollen er in jouw klas te kiezen zijn.</div>
+</section>
+<aside>
+ <h2>Mijn keuze</h2>
+ <div id="slots"></div>
+ <label for="vn">Voornaam</label><input id="vn" autocomplete="given-name" maxlength="40">
+ <label for="kl">Klas</label><input id="kl" maxlength="10" placeholder="bijvoorbeeld 2B">
+ <button class="send" id="send">Verstuur mijn keuze</button>
+ <div class="melding" id="melding"></div>
+ <div class="ok" id="ok">Het formulier is geopend in een nieuw tabblad. Controleer je antwoorden en klik daar op <b>Verzenden</b>. Pas dan is je keuze binnen!</div>
+ <p class="hint">Na het versturen opent een Microsoft Form met jouw keuzes al ingevuld. Klik daar op Verzenden.</p>
+</aside>
+</main>
+<footer>Rollenspel Nationale Vergadering · geschiedenis klas 2</footer>
+
+<div class="overlay" id="ov" role="dialog" aria-modal="true"><div class="modal" id="md"></div></div>
+
+<script>
+const R=[
+["robespierre","Maximilien de Robespierre","links",4,3,"het hele spel","De leider van de linkerzijde: principieel, onomkoopbaar en altijd voorbereid. Hij wantrouwt de koning en vecht voor de gewone burgers.",["Je houdt voorbereide toespraken (van papier mag).","Je leidt de linkse groep en overtuigt twijfelaars.","Je blijft kalm en koel, ook als je wordt aangevallen."],"Keurig: gepoederde pruik, nette jas, kniekousen.","je graag een toespraak voorbereidt en principes belangrijk vindt."],
+["danton","Georges Danton","links",5,2,"het hele spel, ook in de pauzes","Een reus met een donderstem. Hij overtuigt met gevoel en sluit afspraken in de gang.",["Je spreekt vaak en zonder papier, met grote gebaren.","Je zoekt in de pauzes mensen op om afspraken te maken.","Je durft hard en luid te zijn."],"Ruime, slordige jas, losse das, haar door de war.","je makkelijk improviseert en graag de baas bent in een groep."],
+["marat","Jean-Paul Marat","links",4,2,"het hele spel","De felle journalist van het volk. Hij wantrouwt iedereen en valt aan.",["Je valt anderen aan met woorden (nooit echt gemeen).","Je zet de tribune in beweging.","Je durft alleen te staan als iedereen tegen je is."],"Oude kleren, open hemd, hoofddoek.","je van een felle rol houdt en tegen een stootje kunt."],
+["saintjust","Louis Antoine de Saint-Just","links",3,3,"op een paar grote momenten","De jongste en strengste revolutionair. Hij zegt weinig, maar als hij spreekt is het kort en hard.",["Je bereidt één of twee grote toespraken voor.","Je steunt Robespierre.","Je blijft ijzig rustig."],"Elegante donkere jas, witte das hoog om je nek.","je liever één sterke toespraak houdt dan veel praat."],
+["desmoulins","Camille Desmoulins","links",3,2,"het hele spel","De grappige, scherpe journalist die in 1789 Parijs in beweging zette.",["Je maakt grappen over tegenstanders.","Je schrijft briefjes en korte stukjes.","Je steunt je vrienden Robespierre en Danton."],"Wat slordige nette jas, een krant onder je arm.","je humor hebt en graag schrijft."],
+["collot","Jean-Marie Collot d’Herbois","links",4,2,"het hele spel","Een toneelspeler die de vergadering als zijn theater ziet.",["Je spreekt dramatisch, met pauzes en gebaren.","Je spreekt de tribune aan.","Je mag een feest of optocht organiseren."],"Theatrale jas, cape of lange sjaal.","je van toneelspelen houdt."],
+["billaud","Jacques-Nicolas Billaud-Varenne","links",2,2,"het hele spel, op de achtergrond","Een koele, strenge denker. Hij onthoudt alles wat anderen zeggen.",["Je luistert goed en schrijft op wat mensen zeggen.","Je spreekt af en toe, kort en logisch.","Je helpt je groep met tegenargumenten."],"Sober donker pak, strenge blik.","je goed kunt luisteren en logisch denkt."],
+["david","Jacques-Louis David","links",2,1,"het hele spel, met je schetsboek","De beroemde schilder. Hij praat moeizaam, maar tekent alles wat er gebeurt.",["Je maakt schetsen van de vergadering.","Je ontwerpt een embleem of affiche.","Je spreekt af en toe, kort."],"Kunstenaarsjas, grote witte das, schetsboek.","je graag tekent en niet zo veel wilt praten."],
+["thuriot","Jacques-Alexis Thuriot","links",3,2,"het hele spel","Een advocaat die in 1789 de Bastille binnenstapte. Hij kent de wet goed.",["Je helpt je groep met regels en wetten.","Je spreekt duidelijk en stevig.","Je steunt Danton."],"Eenvoudige donkere jas, een grote oude sleutel.","je van regels en precisie houdt."],
+["chabot","François Chabot","links",4,2,"het hele spel","Een oud-monnik die preekt als een dominee en zich kleedt als een arbeider.",["Je houdt theatrale ‘preken’.","Je zoekt applaus van de tribune.","Je overdrijft graag."],"Open hemd, rode muts, touw als riem.","je graag overdrijft en aandacht leuk vindt."],
+["lindet","Robert Lindet","links",4,3,"vooral later in het spel","Een stille, grondige werker met dossiers. Collega’s vertrouwen hem.",["Je werkt nauwkeurig en verzamelt informatie.","Later in het spel krijg je een grote, belangrijke taak waarin je veel moet spreken.","Je blijft zakelijk en rustig."],"Sober pak, map vol papieren.","je goed kunt organiseren en later een hoofdrol aandurft."],
+["egalite","Louis-Philippe d’Orléans","links",2,2,"vooral in de gangen","Een prins, neef van de koning, die toch links zit. Niemand vertrouwt hem.",["Je spreekt weinig in de zaal.","Je fluistert en onderhandelt in de pauzes.","Later moet je een heel moeilijke keuze maken."],"Engelse rijjas, laarzen, ronde hoed.","je van mysterie en spanning houdt."],
+["hebert","Jacques-René Hébert","tribune",4,2,"het hele spel","De ruwe volksjournalist van de ‘Père Duchesne’. Hij zit op de publieke tribune.",["Je leidt de Parijzenaars op de tribune.","Je leest petities voor aan de vergadering.","Je mag niet stemmen."],"Rode muts, getekende snor, schort.","je luid en grappig bent."],
+["gregoire","Henri Grégoire","links",3,2,"het hele spel","Een bisschop die strijdt voor gelijke rechten voor iedereen.",["Je spreekt waardig, als op een kansel.","Je komt op voor de zwakken.","Je moet een moeilijke gewetensvraag beantwoorden."],"Paars petje, zwarte jas, kruis.","je een principiële rol met een geweten wilt."],
+["brissot","Jacques-Pierre Brissot","gironde",4,3,"het hele spel","De leider van de Gironde. Hij praat snel, heeft overal plannen voor en wil oorlog.",["Je leidt je groep en maakt plannen.","Je debatteert met Robespierre.","Je spreekt af wie wat zegt."],"Eenvoudige donkere jas, ronde hoed.","je graag de leiding neemt."],
+["vergniaud","Pierre Vergniaud","gironde",5,3,"het hele spel","De beste redenaar van de vergadering: als hij opstaat, wordt het stil.",["Je houdt grote, mooie toespraken.","Je overtuigt het midden.","Je bereidt je toespraken goed voor."],"Deftige advocatenjas, kanten jabot.","je goed kunt spreken voor een groep."],
+["condorcet","Nicolas de Condorcet","gironde",2,2,"het hele spel","Een wiskundige en filosoof. Geen goede spreker, wel een sterke denker.",["Je spreekt af en toe, met logica.","Je komt op voor onderwijs en gelijke rechten.","Je blijft altijd kalm."],"Ouderwetse kleding, bril, boek.","je slim bent en liever denkt dan roept."],
+["roland","Jean-Marie Roland","gironde",2,2,"het hele spel","Een eerlijke, stijve minister die veters draagt in plaats van gespen.",["Je doet als minister verslag aan de vergadering.","Je overlegt veel met je vrouw.","Later kun je een belangrijke rol spelen in een onderzoek."],"Zwart pak, schoenen met veters.","je een rustige maar belangrijke rol wilt."],
+["mmeroland","Manon Roland","gironde",2,2,"het hele spel, achter de schermen","De slimme gastvrouw van de Gironde. Ze mag niet stemmen, maar regisseert alles.",["Je schrijft toespraken voor anderen.","Je geeft briefjes door en zet mensen bij elkaar.","Je spreekt alleen als je het woord krijgt."],"Eenvoudige elegante jurk, doek over de schouders.","je liever achter de schermen werkt."],
+["paine","Thomas Paine","gironde",2,1,"af en toe","Een Engelse schrijver die geen Frans spreekt. Een klasgenoot vertaalt voor hem.",["Je spreekt korte zinnen in het Engels.","Je werkt samen met een ‘tolk’.","Je strijdt tegen geweld."],"Bruine jas, ronde hoed.","je graag Engels spreekt en het rustig aan wilt doen."],
+["lanjuinais","Jean-Denis Lanjuinais","gironde",3,2,"het hele spel","Een koppige jurist die op de regels let.",["Je roept ‘Orde!’ als regels worden overtreden.","Je maakt bezwaar en houdt vol.","Je laat je niet intimideren."],"Zwarte jas, wetboek.","je regels belangrijk vindt en koppig bent."],
+["gouges","Olympe de Gouges","gironde",3,2,"het hele spel","Een moedige schrijfster die strijdt voor vrouwenrechten. Ze zit op de tribune.",["Je vraagt steeds het woord, ook als je het niet krijgt.","Je maakt affiches.","Je laat je niet wegsturen."],"Gestreepte rok, hoed met kokarde.","je moedig bent en ergens voor wilt strijden."],
+["barere","Bertrand Barère","midden",5,3,"het hele spel, elke les","De charmante voorzitter van de vergadering. Hij leidt alles, eerlijk en streng.",["Je leidt elke zitting, met een bel en een hoed.","Je geeft het woord en laat stemmen.","Je bent eerlijk tegen iedereen, ook als je het oneens bent."],"Elegante jas, een bel en een hoed.","je goed kunt leiden en overzicht houdt."],
+["mailhe","Jean-Baptiste Mailhe","midden",3,3,"vooral later in het spel","Een geleerde jurist uit het zuiden. Collega’s vragen hem om advies.",["Je geeft juridisch advies.","Later in het spel krijg je een belangrijke taak, samen met een ander.","Je spreekt rustig en precies."],"Zwarte jas, dik boek.","je graag dingen uitzoekt."],
+["sieyes","Emmanuel-Joseph Sieyès","midden",1,1,"bijna nooit, en dan raak","De mysterieuze abbé. Hij zegt bijna nooit iets, maar als hij spreekt, luistert iedereen.",["Je zwijgt het grootste deel van de tijd.","Je fluistert adviezen.","Soms zeg je één zin die iedereen aan het denken zet."],"Lange zwarte jas, kleine witte bef.","je liever weinig zegt en van mysterie houdt."],
+["boissy","François-Antoine de Boissy d’Anglas","midden",2,1,"af en toe","Een voorzichtige twijfelaar uit het midden.",["Je luistert lang voordat je kiest.","Je stelt vragen aan beide kanten.","Je laat je niet opjagen."],"Sobere, nette jas.","je eerst wilt nadenken voordat je kiest."],
+["cambaceres","Jean-Jacques-Régis de Cambacérès","midden",2,1,"vooral in kleine gesprekken","Een voorzichtige jurist en lekkerbek die mensen overtuigt aan tafel.",["Je praat vooral in kleine groepjes.","Je let op eerlijke regels.","Je kiest pas laat."],"Ouderwetse jas, servet in je zak.","je liever in kleine gesprekken overtuigt."],
+["durand","Pierre-Toussaint Durand-Maillane","midden",1,1,"af en toe","De oudste afgevaardigde: een mopperende, voorzichtige ‘pad uit het moeras’.",["Je praat weinig en mompelt soms.","Je stemt mee met de sterkste kant, tenzij je overtuigd bent.","Je vertelt hoe het vroeger was."],"Pruik met krulletjes, wandelstok.","je een rustige, grappige rol wilt."],
+["cambon","Pierre-Joseph Cambon","midden",2,1,"af en toe","Een eerlijke koopman die bij elk voorstel zegt wat het kost.",["Je rekent en zegt hoeveel iets kost.","Je hoort bij geen enkele groep.","Je bent eerlijk, ook als het niet aardig is."],"Koopmansjas, schrift met cijfers.","je van rekenen houdt."],
+["carnot","Lazare Carnot","midden",2,1,"af en toe","Een officier en wiskundige die weet hoe het leger ervoor staat.",["Je geeft eerlijk advies over de oorlog.","Je spreekt kort en zakelijk.","Je werkt met een landkaart."],"Blauwe jas, landkaart.","je van feiten en kaarten houdt."],
+["vaublanc","Vincent-Marie de Vaublanc","rechts",4,2,"vooral in de eerste lessen","De dappere leider van de rechterzijde. De tribune joelt hem uit.",["Je verdedigt de koning en de grondwet.","Je laat je niet intimideren door gejoel.","Halverwege moet je personage misschien vluchten; dan speel je verder op de tribune."],"Nette, wat militaire jas.","je tegen de stroom in durft te gaan."],
+["dumas","Mathieu Dumas","rechts",3,2,"vooral in de eerste lessen","Een officier die in Amerika vocht en nu de rechterzijde helpt.",["Je spreekt kort en zakelijk over het leger.","Je verdedigt de grondwet.","Halverwege moet je personage misschien vluchten; dan speel je verder op de tribune."],"Blauwe jas met witte stroken, driekante hoed.","je een stoere, rustige rol wilt."],
+["ramond","Louis Ramond de Carbonnières","rechts",3,2,"vooral in de eerste lessen","Een bergbeklimmer en goede spreker van de rechterzijde.",["Je spreekt beeldend, met vergelijkingen uit de natuur.","Je verdedigt de grondwet.","Halverwege moet je personage misschien vluchten; dan speel je verder op de tribune."],"Nette jas, wandelstok, steen in je zak.","je beeldend kunt vertellen."],
+["becquey","Louis Becquey","rechts",2,1,"vooral in de eerste lessen","Een jonge, nuchtere bestuurder die tegen de oorlog is.",["Je geeft feiten en cijfers.","Je durft alleen te staan.","Halverwege moet je personage misschien vluchten; dan speel je verder op de tribune."],"Sobere jas, kaart van de grens.","je nuchter en koppig bent."],
+["jaucourt","François de Jaucourt","rechts",2,1,"vooral in de eerste lessen","Een elegante, geestige markies die van tolerantie houdt.",["Je maakt slimme opmerkingen.","Je bent beleefd tegen iedereen.","Je personage vlucht waarschijnlijk halverwege; dan speel je verder op de tribune."],"Elegante jas, laarzen.","je het leuk vindt om halverwege een nieuwe rol te krijgen."],
+["deseze","Raymond de Sèze","rechts",4,3,"vooral later in het spel","Een bekende, moedige advocaat. Hij zit op de tribune en geeft advies over de wet.",["Je geeft afgevaardigden van rechts advies.","Later in het spel krijg je een grote, belangrijke taak waarin je veel moet spreken.","Je blijft beleefd, ook als het publiek joelt."],"Zwarte toga, witte bef, pruik.","je goed kunt redeneren en later een hoofdrol aandurft."],
+["malesherbes","Chrétien-Guillaume de Malesherbes","rechts",2,2,"vooral later in het spel","Een oude, wijze staatsman die door iedereen gerespecteerd wordt.",["Je geeft wijze raad.","Later in het spel krijg je een belangrijke taak, samen met anderen.","Je spreekt langzaam en waardig."],"Grote pruik, wandelstok.","je een rustige, waardige rol wilt."],
+["tronchet","François Denis Tronchet","rechts",2,2,"vooral later in het spel","Een stille, ernstige jurist die de wet uit zijn hoofd kent.",["Je geeft juridisch advies.","Later in het spel krijg je een belangrijke taak, samen met anderen.","Je bent precies, niet emotioneel."],"Zwarte jas, dik wetboek.","je precies bent en goed kunt zoeken."],
+["lodewijk","Lodewijk XVI","rechts",4,3,"vooral later in het spel","De koning zelf. Verlegen en besluiteloos, maar hij heeft nog een veto.",["Je bezoekt de vergadering en gebruikt je veto.","Je blijft waardig, wat er ook gebeurt.","Later in het spel sta je in het middelpunt en moet je veel spreken."],"Blauw lint over je borst, pruik, driekante hoed.","je een grote, spannende rol aandurft."],
+["marieantoinette","Marie-Antoinette","rechts",3,2,"het hele spel, vooral later","De trotse koningin, door bijna iedereen gewantrouwd.",["Je bent dapper en trots.","Je voert gesprekken in de pauzes.","Later in het spel mag je je man fel verdedigen."],"Lange jurk, waaier, opgestoken haar.","je van drama houdt."],
+["parijzenaar","Parijzenaar op de tribune","tribune",3,1,"het hele spel","Een gewone Parijzenaar op de publieke tribune. Meerdere leerlingen kunnen deze rol kiezen.",["Je klapt, joelt en roept leuzen, op het goede moment.","Je maakt borden en schrijft petities.","Je mag niet stemmen."],"Rode muts, lange broek of rok met schort, breiwerk.","je in een groep wilt spelen zonder steeds alleen op te staan."],
+["journalist","De Journalist","tribune",1,1,"het hele spel, in stilte","Een journalist die rustig op de tribune zit en alles opschrijft.",["Je praat niet mee in het debat.","Elke les vul je een Journalistenblad in.","Na elke twee lessen maak je een pamflet."],"Eenvoudige kleding, pen achter je oor, schrift.","je liever rustig werkt: kijken, luisteren en schrijven."]
+];
+
+const FORM="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=8mm6PU-bNkiqhzCZytluvO3oJAIQSYBElpOVrM4pFNZUQ0tWSzBUSE03SUFOTkJOU0syWVlWVzY2SCQlQCNjPTEu";
+const F={naam:"r81ae004e79b84ed0aca3cab283789a3a",klas:"rb49225b3643d4f258a7179bf26c21b0b",k1:"ra5d74ac5cc8147718fcf4482e4622c7d",k2:"r453fa6abd7aa4e5a887ddec621e1df97",k3:"r123c9dcb405a409181c0911756258ef4"};
+const KANT={links:["Links","var(--links)"],gironde:["Gematigd links","var(--gironde)"],midden:["Midden","var(--midden)"],rechts:["Rechts","var(--rechts)"],tribune:["Tribune en pers","var(--tribune)"]};
+const PRAAT=["","Je praat weinig: je kijkt, luistert en schrijft.","Je praat af en toe, vooral in kleine groepjes.","Je praat regelmatig: een paar keer per les.","Je praat veel: toespraken en debat.","Je staat steeds vooraan: je spreekt en leidt het hele spel."];
+const rollen=R.map(r=>({id:r[0],naam:r[1],kant:r[2],praat:r[3],zwaar:r[4],druk:r[5],kort:r[6],verwacht:r[7],kostuum:r[8],past:r[9]}));
+const VAST=["barere","deseze","lodewijk","marieantoinette","hebert","robespierre","danton","marat","saintjust","lindet","desmoulins","egalite","brissot","vergniaud","condorcet","paine","lanjuinais","vaublanc","dumas","sieyes","boissy","carnot"];
+const EXTRA={malesherbes:[26,27,28,29],mmeroland:[28,29],david:[25,26,27,28,29],ramond:[25,26,27,28,29],mailhe:[23,24,25,26,27,28,29],cambon:[24,27,28,29],durand:[29]};
+function inKlas(id,n){return VAST.includes(id)||(EXTRA[id]||[]).includes(n)}
+function beschikbaar(id,n){return inKlas(id,n)}
+let fKant="alle",fPraat="alle",keuze=[null,null,null];
+const $=s=>document.querySelector(s);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+try{const s=JSON.parse(store.get("rk_keuze")||"null");if(Array.isArray(s)&&s.length===3)keuze=s.map(id=>rollen.some(r=>r.id===id)?id:null)}catch(e){}
+let grootte=parseInt(store.get("rk_grootte")||"0")||0;
+$("#vn").value=store.get("rk_vn")||"";$("#kl").value=store.get("rk_kl")||"";
+function meter(n){let s='<span class="meter">';for(let i=1;i<=5;i++)s+=`<span class="${i<=n?'on':''}"></span>`;return s+'</span>'}
+function esc(t){return t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function chips(){
+ const fk=$("#fKleur");[["alle","Alle"],...Object.entries(KANT).map(([k,v])=>[k,v[0]])].forEach(([k,t])=>{const b=document.createElement("button");b.className="chip"+(k===fKant?" on":"");b.textContent=t;b.onclick=()=>{fKant=k;[...fk.querySelectorAll(".chip")].forEach(c=>c.classList.remove("on"));b.classList.add("on");teken()};fk.appendChild(b)});
+ const fp=$("#fPraat");[["alle","Alles"],["weinig","Ik praat liever weinig"],["midden","Af en toe"],["veel","Ik wil veel praten"]].forEach(([k,t])=>{const b=document.createElement("button");b.className="chip"+(k===fPraat?" on":"");b.textContent=t;b.onclick=()=>{fPraat=k;[...fp.querySelectorAll(".chip")].forEach(c=>c.classList.remove("on"));b.classList.add("on");teken()};fp.appendChild(b)});
+}
+function past(r){if(fKant!=="alle"&&r.kant!==fKant)return false;if(fPraat==="weinig"&&r.praat>2)return false;if(fPraat==="midden"&&r.praat!==3)return false;if(fPraat==="veel"&&r.praat<4)return false;return true}
+function kaart(r,g){
+  const b=document.createElement("button");const pos=keuze.indexOf(r.id);
+  b.className="card"+(pos>=0?" gekozen":"");b.style.setProperty("--k",KANT[r.kant][1]);
+  b.innerHTML=`${pos>=0?`<span class="badge">${pos+1}e keus</span>`:""}<div class="nm">${r.naam}</div><div class="kl">${KANT[r.kant][0]} <span class="ster">${"★".repeat(r.zwaar)}</span></div>${meter(r.praat)}<div class="kort">${r.kort}</div>`;
+  b.onclick=()=>open_(r.id);g.appendChild(b)}
+function teken(){
+ $("#wacht").style.display=grootte?"none":"block";$("#inhoud").style.display=grootte?"block":"none";
+ const g=$("#grid");g.innerHTML="";
+ if(grootte){
+  rollen.filter(r=>inKlas(r.id,grootte)&&past(r)).forEach(r=>kaart(r,g));
+  if(!g.children.length)g.innerHTML='<p>Geen rollen met deze filters.</p>';
+ }
+ slots();
+}
+function groottes(){
+ const s=$("#gknop");s.innerHTML="";
+ for(let n=22;n<=29;n++){const b=document.createElement("button");b.className="chip"+(n===grootte?" on":"");b.textContent=n;
+  b.onclick=()=>{grootte=n;store.set("rk_grootte",n);keuze=keuze.map(id=>id&&beschikbaar(id,n)?id:null);bewaar();groottes();teken()};s.appendChild(b)}
+}
+function slots(){
+ const s=$("#slots");s.innerHTML="";
+ keuze.forEach((id,i)=>{const r=rollen.find(x=>x.id===id);const d=document.createElement("div");d.className="slot";
+  d.innerHTML=`<span class="n">${i+1}</span><span class="w ${r?"":"leeg"}">${r?r.naam:"nog niet gekozen"}</span>`+(r?`<button title="Hoger" ${i===0?"disabled":""} data-a="op">▲</button><button title="Lager" ${i===2?"disabled":""} data-a="neer">▼</button><button title="Weghalen" data-a="weg">✕</button>`:"");
+  d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==="weg")keuze[i]=null;if(a==="op"){[keuze[i-1],keuze[i]]=[keuze[i],keuze[i-1]]}if(a==="neer"){[keuze[i+1],keuze[i]]=[keuze[i],keuze[i+1]]}bewaar();teken()});
+  s.appendChild(d)});
+ $("#send").disabled=keuze.some(k=>!k);
+}
+function bewaar(){store.set("rk_keuze",JSON.stringify(keuze))}
+function open_(id){
+ const r=rollen.find(x=>x.id===id);const md=$("#md");md.style.setProperty("--k",KANT[r.kant][1]);const pos=keuze.indexOf(id);
+ md.innerHTML=`<button class="x" aria-label="Sluiten">×</button><div class="nm">${r.naam}</div><div class="kl">${KANT[r.kant][0]} · zwaarte <span class="ster">${"★".repeat(r.zwaar)}</span></div><p>${r.kort}</p>
+ <h3>Hoeveel praat je?</h3><div class="praat">${meter(r.praat)}<span>${PRAAT[r.praat]}</span></div>
+ <h3>Wat wordt er van je verwacht?</h3><ul>${r.verwacht.map(v=>`<li>${v}</li>`).join("")}</ul>
+ <h3>Wanneer ben je druk?</h3><p style="margin:0">${r.druk.charAt(0).toUpperCase()+r.druk.slice(1)}.</p>
+ <h3>Kostuum</h3><p style="margin:0">${r.kostuum}</p>
+ <h3>Deze rol past bij jou als…</h3><p style="margin:0">${r.past}</p>${r.id==="journalist"?'<p class="hint">Deze rol deelt de docent uit in overleg. Kies hem alleen als je denkt dat hij echt bij je past.</p>':""}
+ <div class="knoppen">${[0,1,2].map(i=>`<button data-i="${i}" class="${pos===i?"hoofd":""}">${pos===i?"✓ ":""}${i+1}e keus</button>`).join("")}${pos>=0?'<button data-i="x">Weghalen</button>':""}</div>`;
+ md.querySelector(".x").onclick=sluit;
+ md.querySelectorAll(".knoppen button").forEach(b=>b.onclick=()=>{const i=b.dataset.i;const p=keuze.indexOf(id);if(p>=0)keuze[p]=null;if(i!=="x")keuze[+i]=id;bewaar();teken();sluit()});
+ $("#ov").classList.add("open");md.querySelector(".x").focus();
+}
+function sluit(){$("#ov").classList.remove("open")}
+$("#ov").onclick=e=>{if(e.target.id==="ov")sluit()};document.addEventListener("keydown",e=>{if(e.key==="Escape")sluit()});
+$("#vn").oninput=e=>store.set("rk_vn",e.target.value);$("#kl").oninput=e=>store.set("rk_kl",e.target.value);
+$("#send").onclick=()=>{
+ const vn=$("#vn").value.trim(),kl=$("#kl").value.trim().toUpperCase();const m=$("#melding");
+ if(!grootte){m.textContent="Kies eerst hoeveel leerlingen er in je klas zitten.";return}
+ if(!vn){m.textContent="Vul je voornaam in.";$("#vn").focus();return}
+ if(!kl){m.textContent="Vul je klas in.";$("#kl").focus();return}
+ if(keuze.some(k=>!k)){m.textContent="Kies drie rollen.";return}
+ m.textContent="";
+ const n=id=>rollen.find(r=>r.id===id).naam;
+ const url=FORM+"&"+[[F.naam,vn],[F.klas,kl],[F.k1,n(keuze[0])],[F.k2,n(keuze[1])],[F.k3,n(keuze[2])]].map(([k,v])=>k+"="+encodeURIComponent(v)).join("&");
+ const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+ const ok=$("#ok");ok.innerHTML='Het formulier wordt geopend in een nieuw tabblad. Controleer je antwoorden en klik daar op <b>Verzenden</b>. Pas dan is je keuze binnen!<br><br>Opent er niets? <a href="'+url+'" target="_blank" rel="noopener"><b>Klik dan hier om het formulier te openen.</b></a>';ok.style.display="block";
+};
+keuze=keuze.map(id=>id&&(!grootte||beschikbaar(id,grootte))?id:null);
+groottes();chips();teken();
+</script>
+</body>
+</html>
